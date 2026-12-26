@@ -1,0 +1,33 @@
+name: "world_area_profile"
+version: "1.0.0"
+
+profile: "world_area_profile"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros", "shared/macros"]
+
+vars:
+  # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
+  public_names: true
+  # 載せる国 (ISO 3166-1 alpha-2)
+  countries: ["JP", "US"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  world_area_profile:
+    +materialized: table
+    profile:
+      # 他のデータセットの表を読む stg。同じ行を 2 重に持たないよう、ephemeral にする
+      stg:
+        +materialized: ephemeral
+      # 途中の表。公開しないので、DuckLake ではなくメモリ上のデータベースに書く
+      intermediate:
+        +database: memory
+        +schema: main
+        +materialized: build_table
+      mart:
+        +database: world_area_profile
