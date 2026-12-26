@@ -2,7 +2,7 @@
    longitude・latitude は境界の中にある点 #}
 
 with areas as (
-    select a.*, b.geometry
+    select a.*, b.area_km2, b.geometry
     from {{ ref('stg_area_profile_small_areas') }} as a
     join {{ ref('stg_e_stat_small_area_boundaries') }} as b using (country_code, area_code)
 

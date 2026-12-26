@@ -7,12 +7,14 @@ description:
     日本の町丁目（国勢調査の小地域）と米国の block group ごとに、人口・世帯・店舗・駅の指標を並べたテーブルです。1 行が地域 1 つです。
 
     - 人口と世帯は、日本が 2020 年 10 月 1 日の国勢調査、米国が 2020〜2024 年の標本調査の推計です。米国の推計値の誤差の幅は、us_census の acs.b01001 で確認できます
+    - 日本で年齢別の人口が秘匿されている町丁目の人数は、合算先の町丁目の年齢別の人口に入っています。合算先の約 4,250 の町丁目では、年齢別の人口の合計が人口より多くなります。年齢の割合は、年齢別の人口の合計で割って求めてください
     - 施設の数と駅は、どちらの国も Overture Maps の Places を同じ分類で数えたものです。Overture に載る割合は国や地域、施設の種類によって違います
     - 米国は 50 州とワシントン D.C. です。境界の無い地域と、配布元の一覧に無いニューヨーク州サフォーク郡の一部の block group は入っていません
   en: |-
     A table of population, household, store and station indicators for each town of Japan (a census small area) and each block group of the United States. One row is one area.
 
     - Population and households are from the census of October 1, 2020 for Japan, and are estimates from a sample survey over 2020–2024 for the United States. The margins of error of the U.S. estimates are in acs.b01001 of us_census.
+    - For towns of Japan whose population by age is suppressed, the people are counted in the age columns of another town they are merged into. In about 4,250 such towns, the age columns add up to more than the population. Divide by the sum of the age columns to get shares by age.
     - Facilities and stations are counted from Overture Maps Places with the same categories in both countries. The share of facilities that Overture covers differs by country, area and kind of facility.
     - The United States covers the 50 states and the District of Columbia. Areas without a boundary, and some block groups in Suffolk County, New York that the source leaves out, are not included.
 primary_key: [country_code, area_code]
