@@ -1,0 +1,15 @@
+version: 2
+
+models:
+  - name: profile_indicators_by_small_area
+    columns:
+      - name: country_code
+        data_tests: [not_null]
+      - name: area_code
+        data_tests: [not_null, unique]
+      - name: region_name
+        data_tests: [not_null]
+      - name: locality_name
+        data_tests: [not_null]
+      - name: nearest_station_distance_m
+        data_tests: [not_null]

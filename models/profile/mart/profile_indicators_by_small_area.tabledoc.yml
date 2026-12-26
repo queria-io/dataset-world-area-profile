@@ -1,0 +1,116 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 日本と米国の小さな地域の指標
+  en: Indicators for small areas of Japan and the United States
+description:
+  ja: |-
+    日本の町丁目（国勢調査の小地域）と米国の block group ごとに、人口・世帯・店舗・駅の指標を並べたテーブルです。1 行が地域 1 つです。
+
+    - 人口と世帯は、日本が 2020 年 10 月 1 日の国勢調査、米国が 2020〜2024 年の標本調査の推計です。米国の推計値の誤差の幅は、us_census の acs.b01001 で確認できます
+    - 施設の数と駅は、どちらの国も Overture Maps の Places を同じ分類で数えたものです。Overture に載る割合は国や地域、施設の種類によって違います
+    - 米国は 50 州とワシントン D.C. です。境界の無い地域と、配布元の一覧に無いニューヨーク州サフォーク郡の一部の block group は入っていません
+  en: |-
+    A table of population, household, store and station indicators for each town of Japan (a census small area) and each block group of the United States. One row is one area.
+
+    - Population and households are from the census of October 1, 2020 for Japan, and are estimates from a sample survey over 2020–2024 for the United States. The margins of error of the U.S. estimates are in acs.b01001 of us_census.
+    - Facilities and stations are counted from Overture Maps Places with the same categories in both countries. The share of facilities that Overture covers differs by country, area and kind of facility.
+    - The United States covers the 50 states and the District of Columbia. Areas without a boundary, and some block groups in Suffolk County, New York that the source leaves out, are not included.
+primary_key: [country_code, area_code]
+sources: [gis, acs, boundaries, places]
+columns:
+  - name: country_code
+    title: { ja: 国コード, en: Country code }
+    description:
+      ja: ISO 3166-1 alpha-2。JP か US
+      en: ISO 3166-1 alpha-2, JP or US
+    entity: country
+    dimension: categorical
+  - name: area_code
+    title: { ja: 地域コード, en: Area code }
+    description:
+      ja: 日本は国勢調査の小地域コード（9 桁か 11 桁）、米国は block group の FIPS コード（12 桁）
+      en: Census small area code for Japan (9 or 11 digits), FIPS code of the block group for the United States (12 digits)
+  - name: region_name
+    title: { ja: 都道府県・州, en: Prefecture or state }
+    description:
+      ja: 日本は日本語、米国は英語の名前
+      en: In Japanese for Japan, in English for the United States
+  - name: locality_name
+    title: { ja: 市区町村, en: City or town }
+    description:
+      ja: 米国は、地域の中の点が入る市や町（place）の名前。市や町の外の地域は郡の名前
+      en: For the United States, the city or town (place) that contains a point inside the area, or the county if no place contains it
+  - name: area_name
+    title: { ja: 地域名, en: Area name }
+    description:
+      ja: 日本は町丁目の名前、米国は block group と tract の番号
+      en: Town name for Japan, block group and tract numbers for the United States
+  - name: longitude
+    title: { ja: 経度, en: Longitude }
+    description:
+      ja: 境界の中にある点の経度
+      en: Longitude of a point inside the boundary
+  - name: latitude
+    title: { ja: 緯度, en: Latitude }
+    description:
+      ja: 境界の中にある点の緯度
+      en: Latitude of a point inside the boundary
+  - name: area_km2
+    title: { ja: 面積, en: Area }
+    description:
+      ja: 単位は km²。米国は陸地の面積
+      en: Square kilometers. Land area for the United States
+  - name: population
+    title: { ja: 人口, en: Population }
+  - name: households
+    title: { ja: 世帯数, en: Households }
+  - name: population_density
+    title: { ja: 人口密度, en: Population density }
+    description:
+      ja: 1 km² あたりの人口。面積が 0 の地域は NULL
+      en: People per square kilometer. NULL if the area is 0
+  - name: population_under_15
+    title: { ja: 15 歳未満の人口, en: Population under 15 }
+    description:
+      ja: 日本で年齢別の人口が秘匿されている町丁目は NULL
+      en: NULL for towns of Japan whose population by age is suppressed
+  - name: population_15_64
+    title: { ja: 15〜64 歳の人口, en: Population 15 to 64 }
+    description:
+      ja: 日本で年齢別の人口が秘匿されている町丁目は NULL
+      en: NULL for towns of Japan whose population by age is suppressed
+  - name: population_65_over
+    title: { ja: 65 歳以上の人口, en: Population 65 and over }
+    description:
+      ja: 日本で年齢別の人口が秘匿されている町丁目は NULL
+      en: NULL for towns of Japan whose population by age is suppressed
+  - name: population_75_over
+    title: { ja: 75 歳以上の人口, en: Population 75 and over }
+    description:
+      ja: 65 歳以上の人口の内数。日本で年齢別の人口が秘匿されている町丁目は NULL
+      en: Included in the population 65 and over. NULL for towns of Japan whose population by age is suppressed
+  - name: food_count
+    title: { ja: 飲食店の数, en: Restaurants and bars }
+    description:
+      ja: レストラン・カフェ・酒場・ファストフード店など
+      en: Restaurants, cafes, bars, fast food restaurants and similar places
+  - name: grocery_count
+    title: { ja: 食料品店の数, en: Grocery stores }
+    description:
+      ja: スーパー・コンビニエンスストア・そのほかの食料品の店
+      en: Supermarkets, convenience stores and other food stores
+  - name: shopping_count
+    title: { ja: そのほかの小売店の数, en: Other retail stores }
+    description:
+      ja: 衣料品・家電・日用品・薬・書籍などの店と、百貨店・ショッピングセンター
+      en: Stores for clothes, electronics, daily goods, medicine, books and so on, department stores and shopping malls
+  - name: education_count
+    title: { ja: 教育の施設の数, en: Education facilities }
+    description:
+      ja: 幼稚園・小中高校・大学・専門学校・塾など
+      en: Preschools, schools, universities, specialty schools, tutoring services and similar places
+  - name: nearest_station_distance_m
+    title: { ja: 最寄り駅までの距離, en: Distance to nearest station }
+    description:
+      ja: 単位は m。longitude・latitude の点から、同じ国の一番近い鉄道・地下鉄の駅までの直線距離
+      en: Meters in a straight line from the point of longitude and latitude to the nearest rail or subway station in the same country

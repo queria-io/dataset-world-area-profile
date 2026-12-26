@@ -1,0 +1,41 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 日本と米国の小さな地域の指標のベクトル
+  en: Indicator vectors for small areas of Japan and the United States
+description:
+  ja: |-
+    地域ごとに、指標の組を 1 つのベクトルにしたテーブルです。1 行が地域 1 つです。ベクトルどうしの直線距離が小さい地域ほど、指標の組が近い地域です。
+
+    - 対象は、人口が 50 人以上で、世帯数・面積・年齢別の人口がある地域です
+    - 指標は profile.indicators_by_small_area の値から作る 10 個で、この順に並べます: 人口密度、15 歳未満の割合、65 歳以上の割合、75 歳以上の割合、1 世帯あたりの人数、人口 1,000 人あたりの飲食店・食料品店・そのほかの小売店・教育の施設の数、最寄り駅までの距離
+    - どの指標も ln(1 + x) にしてから、すべての国の対象の地域をまとめて平均を 0、標準偏差を 1 にそろえます。重みは同じです。バージョンごとに計算し直すので、違うバージョンのベクトルどうしは比べられません
+
+    医療の施設は指標に入れていません。Overture に載る割合が国によって大きく違うためです。
+  en: |-
+    A table that holds a set of indicators as one vector for each area. One row is one area. The smaller the straight-line distance between two vectors, the closer the indicators of the two areas.
+
+    - The table covers areas with a population of 50 or more and with values for households, land area and population by age.
+    - The 10 indicators come from the values of profile.indicators_by_small_area, in this order: population density, share of people under 15, share of people 65 and over, share of people 75 and over, people per household, the numbers of restaurants, grocery stores, other retail stores and education facilities per 1,000 people, and distance to the nearest station.
+    - Each indicator is converted to ln(1 + x) and then scaled so that the covered areas of all countries together have a mean of 0 and a standard deviation of 1. All indicators have the same weight. The scale is recalculated for each version, so vectors of different versions cannot be compared.
+
+    Medical facilities are not an indicator, because the share of them that Overture covers differs widely by country.
+primary_key: [country_code, area_code]
+sources: [gis, acs, boundaries, places]
+columns:
+  - name: country_code
+    title: { ja: 国コード, en: Country code }
+    description:
+      ja: ISO 3166-1 alpha-2。JP か US
+      en: ISO 3166-1 alpha-2, JP or US
+    entity: country
+    dimension: categorical
+  - name: area_code
+    title: { ja: 地域コード, en: Area code }
+    description:
+      ja: profile.indicators_by_small_area の area_code と同じ
+      en: Same as area_code of profile.indicators_by_small_area
+  - name: features
+    title: { ja: 指標のベクトル, en: Indicator vector }
+    description:
+      ja: 10 個の指標を標準化して並べた実数のリスト。並びはテーブルの説明のとおり
+      en: A list of 10 real numbers, the standardized indicators in the order given in the table description

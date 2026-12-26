@@ -1,0 +1,52 @@
+# PR のビルド確認用。公開ストレージには書かず、手元の DuckDB ファイルに作る
+world_area_profile:
+  target: default
+  outputs:
+    default:
+      type: duckdb
+      path: ":memory:"
+      database: world_area_profile
+      schema: main
+      threads: 1
+      extensions:
+        - httpfs
+        - ducklake
+        - spatial
+        - sqlite
+      config_options:
+        custom_user_agent: "queria-build"
+        temp_directory: ".tmp"
+      attach:
+        - path: "target/world_area_profile.duckdb"
+          alias: world_area_profile
+        # 元にする Queria の公開データセット。読むだけ
+        # ビルドのあいだは main.py が手元に写したカタログ (UPSTREAM_CATALOGS) を読む。公開中のカタログは
+        # 新しいバージョンが出ると中身が変わり、途中で読み直すと止まる
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/area_profile/metadata.db"
+          alias: area_profile
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/area_profile/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/e_stat/metadata.db"
+          alias: e_stat
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/e_stat/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/overturemaps/metadata.db"
+          alias: overturemaps
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/overturemaps/tables/"
+            OVERRIDE_DATA_PATH: true
+        - path: "ducklake:{{ env_var('UPSTREAM_CATALOGS', 'https://data.queria.io/datasets/queria') }}/us_census/metadata.db"
+          alias: us_census
+          is_ducklake: true
+          read_only: true
+          options:
+            DATA_PATH: "https://data.queria.io/datasets/queria/us_census/tables/"
+            OVERRIDE_DATA_PATH: true
