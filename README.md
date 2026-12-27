@@ -50,3 +50,7 @@ Queria の公開データセット area_profile・e_stat・us_census・overturem
 - 元データの利用規約に従います
 - Overture の Places には Foursquare 由来の記録（Apache License 2.0）が含まれます。Queria は地域ごとの件数と、駅までの距離だけを取り出しています。[NOTICE](https://opensource.foursquare.com/places-notice-txt/) は overturemaps の README にあります
 - このデータセットは米国国勢調査局が作成・承認したものではありません
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [FSL-1.1-MIT](LICENSE.md) です。自分や自社のために使う・動かす・直すのは自由で、同じものを他社向けのサービスとして提供することを禁じます。各バージョンは公開から 2 年たつと MIT License になります。データには適用されません。データの利用条件は、出典の説明を確認してください。
