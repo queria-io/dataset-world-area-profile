@@ -1,6 +1,6 @@
-"""日本と米国の小さな地域の指標を、同じ列と同じ数え方で並べる。
+"""日本・米国・英国の小さな地域の指標を、同じ列と同じ数え方で並べる。
 
-元は Queria の公開データセット（area_profile・e_stat・us_census・overturemaps）で、取得はしない。dbt だけを回す。
+元は Queria の公開データセット（area_profile・e_stat・us_census・ons・overturemaps・alltheplaces）で、取得はしない。dbt だけを回す。
 """
 
 import logging

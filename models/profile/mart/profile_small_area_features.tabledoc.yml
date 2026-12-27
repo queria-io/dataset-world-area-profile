@@ -1,7 +1,7 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: 日本と米国の小さな地域の指標のベクトル
-  en: Indicator vectors for small areas of Japan and the United States
+  ja: 日本・米国・英国の小さな地域の指標のベクトル
+  en: Indicator vectors for small areas of Japan, the United States and the United Kingdom
 description:
   ja: |-
     地域ごとに、指標の組を 1 つのベクトルにしたテーブルです。1 行が地域 1 つです。ベクトルどうしの直線距離が小さい地域ほど、指標の組が近い地域です。
@@ -20,13 +20,13 @@ description:
 
     Medical facilities are not an indicator, because the share of them that Overture covers differs widely by country.
 primary_key: [country_code, area_code]
-sources: [gis, acs, boundaries, places]
+sources: [gis, acs, boundaries, ons-population, ons-census, ons-boundaries, naptan, places]
 columns:
   - name: country_code
     title: { ja: 国コード, en: Country code }
     description:
-      ja: ISO 3166-1 alpha-2。JP か US
-      en: ISO 3166-1 alpha-2, JP or US
+      ja: ISO 3166-1 alpha-2。JP・US・GB。GB はイングランドとウェールズだけ
+      en: ISO 3166-1 alpha-2, one of JP, US and GB. GB covers only England and Wales
     entity: country
     dimension: categorical
   - name: area_code
