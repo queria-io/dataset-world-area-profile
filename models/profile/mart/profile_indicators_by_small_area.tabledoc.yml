@@ -1,52 +1,52 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title:
-  ja: 日本と米国の小さな地域の指標
-  en: Indicators for small areas of Japan and the United States
+  ja: 日本・米国・英国の小さな地域の指標
+  en: Indicators for small areas of Japan, the United States and the United Kingdom
 description:
   ja: |-
-    日本の町丁目（国勢調査の小地域）と米国の block group ごとに、人口・世帯・店舗・駅の指標を並べたテーブルです。1 行が地域 1 つです。
+    日本の町丁目（国勢調査の小地域）、米国の block group、イングランドとウェールズの LSOA ごとに、人口・世帯・店舗・駅の指標を並べたテーブルです。1 行が地域 1 つです。
 
-    - 人口と世帯は、日本が 2020 年 10 月 1 日の国勢調査、米国が 2020〜2024 年の標本調査の推計です。米国の推計値の誤差の幅は、us_census の acs.b01001 で確認できます
+    - 人口と世帯は、日本が 2020 年 10 月 1 日の国勢調査、米国が 2020〜2024 年の標本調査の推計です。イングランドとウェールズは、人口が 2022 年 6 月 30 日の推計、世帯数が 2021 年 3 月 21 日の国勢調査です。米国の推計値の誤差の幅は、us_census の acs.b01001 で確認できます
     - 日本で年齢別の人口が秘匿されている町丁目の人数は、合算先の町丁目の年齢別の人口に入っています。合算先の約 4,250 の町丁目では、年齢別の人口の合計が人口より多くなります。年齢の割合は、年齢別の人口の合計で割って求めてください
-    - 施設の数と駅は、どちらの国も Overture Maps の Places を同じ分類で数えたものです。Overture に載る割合は国や地域、施設の種類によって違います
+    - 施設の数は、どの国も Overture Maps の Places を同じ分類で数えたものです。Overture に載る割合は国や地域、施設の種類によって違います。駅は、日本と米国が Overture、英国が運輸省の停留所の一覧（NaPTAN）です
     - 米国は 50 州とワシントン D.C. です。境界の無い地域と、配布元の一覧に無いニューヨーク州サフォーク郡の一部の block group は入っていません
   en: |-
-    A table of population, household, store and station indicators for each town of Japan (a census small area) and each block group of the United States. One row is one area.
+    A table of population, household, store and station indicators for each town of Japan (a census small area), each block group of the United States and each LSOA of England and Wales. One row is one area.
 
-    - Population and households are from the census of October 1, 2020 for Japan, and are estimates from a sample survey over 2020–2024 for the United States. The margins of error of the U.S. estimates are in acs.b01001 of us_census.
+    - Population and households are from the census of October 1, 2020 for Japan, and are estimates from a sample survey over 2020–2024 for the United States. For England and Wales, population is the estimate for June 30, 2022 and households are from the census of March 21, 2021. The margins of error of the U.S. estimates are in acs.b01001 of us_census.
     - For towns of Japan whose population by age is suppressed, the people are counted in the age columns of another town they are merged into. In about 4,250 such towns, the age columns add up to more than the population. Divide by the sum of the age columns to get shares by age.
-    - Facilities and stations are counted from Overture Maps Places with the same categories in both countries. The share of facilities that Overture covers differs by country, area and kind of facility.
+    - Facilities are counted from Overture Maps Places with the same categories in every country. The share of facilities that Overture covers differs by country, area and kind of facility. Stations come from Overture for Japan and the United States, and from the list of stops of the Department for Transport (NaPTAN) for the United Kingdom.
     - The United States covers the 50 states and the District of Columbia. Areas without a boundary, and some block groups in Suffolk County, New York that the source leaves out, are not included.
 primary_key: [country_code, area_code]
-sources: [gis, acs, boundaries, places]
+sources: [gis, acs, boundaries, ons-population, ons-census, ons-boundaries, naptan, places]
 columns:
   - name: country_code
     title: { ja: 国コード, en: Country code }
     description:
-      ja: ISO 3166-1 alpha-2。JP か US
-      en: ISO 3166-1 alpha-2, JP or US
+      ja: ISO 3166-1 alpha-2。JP・US・GB。GB はイングランドとウェールズだけ
+      en: ISO 3166-1 alpha-2, one of JP, US and GB. GB covers only England and Wales
     entity: country
     dimension: categorical
   - name: area_code
     title: { ja: 地域コード, en: Area code }
     description:
-      ja: 日本は国勢調査の小地域コード（9 桁か 11 桁）、米国は block group の FIPS コード（12 桁）
-      en: Census small area code for Japan (9 or 11 digits), FIPS code of the block group for the United States (12 digits)
+      ja: 日本は国勢調査の小地域コード（9 桁か 11 桁）、米国は block group の FIPS コード（12 桁）、英国は 2021 年の LSOA のコード（英字 1 つと数字 8 桁）
+      en: Census small area code for Japan (9 or 11 digits), FIPS code of the block group for the United States (12 digits), 2021 LSOA code for the United Kingdom (a letter and 8 digits)
   - name: region_name
-    title: { ja: 都道府県・州, en: Prefecture or state }
+    title: { ja: 都道府県・州・地方, en: "Prefecture, state or region" }
     description:
-      ja: 日本は日本語、米国は英語の名前
-      en: In Japanese for Japan, in English for the United States
+      ja: 日本は日本語、ほかの国は英語の名前。英国はイングランドの地方か Wales
+      en: In Japanese for Japan, in English for other countries. For the United Kingdom, a region of England or Wales
   - name: locality_name
     title: { ja: 市区町村, en: City or town }
     description:
-      ja: 米国は、地域の中の点が入る市や町（place）の名前。市や町の外の地域は郡の名前
-      en: For the United States, the city or town (place) that contains a point inside the area, or the county if no place contains it
+      ja: 米国は、地域の中の点が入る市や町（place）の名前。市や町の外の地域は郡の名前。英国は自治体（local authority）の名前
+      en: For the United States, the city or town (place) that contains a point inside the area, or the county if no place contains it. For the United Kingdom, the local authority
   - name: area_name
     title: { ja: 地域名, en: Area name }
     description:
-      ja: 日本は町丁目の名前、米国は block group と tract の番号
-      en: Town name for Japan, block group and tract numbers for the United States
+      ja: 日本は町丁目の名前、米国は block group と tract の番号、英国は LSOA の名前（自治体の名前と番号）
+      en: Town name for Japan, block group and tract numbers for the United States, LSOA name (local authority and number) for the United Kingdom
   - name: longitude
     title: { ja: 経度, en: Longitude }
     description:
@@ -60,8 +60,8 @@ columns:
   - name: area_km2
     title: { ja: 面積, en: Area }
     description:
-      ja: 単位は km²。米国は陸地の面積
-      en: Square kilometers. Land area for the United States
+      ja: 単位は km²。米国と英国は陸地の面積
+      en: Square kilometers. Land area for the United States and the United Kingdom
   - name: population
     title: { ja: 人口, en: Population }
   - name: households
@@ -114,5 +114,5 @@ columns:
   - name: nearest_station_distance_m
     title: { ja: 最寄り駅までの距離, en: Distance to nearest station }
     description:
-      ja: 単位は m。longitude・latitude の点から、同じ国の一番近い鉄道・地下鉄の駅までの直線距離
-      en: Meters in a straight line from the point of longitude and latitude to the nearest rail or subway station in the same country
+      ja: 単位は m。longitude・latitude の点から、同じ国の一番近い鉄道・地下鉄の駅までの直線距離。英国は路面電車の停留場も含む
+      en: Meters in a straight line from the point of longitude and latitude to the nearest rail or subway station in the same country. Includes tram stops for the United Kingdom

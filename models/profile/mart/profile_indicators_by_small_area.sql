@@ -1,4 +1,4 @@
-{# 日本の町丁目と米国の block group の指標。1 行が地域 1 つ #}
+{# 日本の町丁目・米国の block group・イングランドとウェールズの LSOA の指標。1 行が地域 1 つ #}
 
 select
     a.country_code,

@@ -11,7 +11,7 @@ vars:
   # 公開名からスキーマ名・データセット名・mart_ を外す (shared/macros/generate_alias_name.sql)
   public_names: true
   # 載せる国 (ISO 3166-1 alpha-2)
-  countries: ["JP", "US"]
+  countries: ["JP", "US", "GB"]
 
 clean-targets:
   - "target"
