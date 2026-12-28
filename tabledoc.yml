@@ -13,27 +13,45 @@ description:
 
     Source: "Population Census" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications, 2020), U.S. Census Bureau "American Community Survey 5-Year Estimates, 2020–2024" and "Cartographic Boundary Files, 2024", Office for National Statistics small area population estimates, Census 2021 and boundaries, NaPTAN from the UK Department for Transport (through AllThePlaces), and Places from the Overture Maps Foundation (overturemaps.org). Processed by Queria. This dataset is not produced or endorsed by the U.S. Census Bureau or the Office for National Statistics. Contains National Statistics data © Crown copyright and database right 2026. Contains OS data © Crown copyright and database right 2025. Contains public sector information licensed under the Open Government Licence v3.0.
 topics:
-  - 地域
-  - 町丁目
-  - 小地域
-  - 米国
-  - アメリカ
-  - 英国
-  - イギリス
-  - イングランド
-  - ウェールズ
-  - 国際比較
-  - 人口
-  - 高齢化率
-  - 世帯
-  - 店舗
-  - 駅
-  - United States
-  - Japan
-  - block group
-  - England
-  - Wales
-  - LSOA
+  ja:
+    - 地域
+    - 町丁目
+    - 小地域
+    - 米国
+    - アメリカ
+    - 英国
+    - イギリス
+    - イングランド
+    - ウェールズ
+    - 国際比較
+    - 人口
+    - 高齢化率
+    - 世帯
+    - 店舗
+    - 駅
+    - United States
+    - Japan
+    - block group
+    - England
+    - Wales
+    - LSOA
+  en:
+    - regions
+    - neighborhoods
+    - small areas
+    - United States
+    - United Kingdom
+    - England
+    - Wales
+    - international comparison
+    - population
+    - aging rate
+    - households
+    - stores
+    - stations
+    - Japan
+    - block group
+    - LSOA
 language: ja
 spatial_coverage: [JP, US, GB]
 licenses:
