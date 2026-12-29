@@ -1,4 +1,4 @@
-{# 対象の地域。1 行が日本の町丁目・米国の block group・イングランドとウェールズの LSOA のどれか 1 つ。境界の無い地域（水面だけの区画など）は入らない。
+{# 対象の地域。1 行が日本の町丁目・米国の block group・イングランドとウェールズの LSOA・オランダの近隣のどれか 1 つ。境界の無い地域（水面だけの区画など）は入らない。
    longitude・latitude は境界の中にある点 #}
 
 with areas as (
@@ -50,6 +50,12 @@ with areas as (
     join {{ ref('stg_ons_population') }} as p on a.area_code = p.area_code
     join {{ ref('stg_ons_households') }} as h on a.area_code = h.area_code
     where a.area_level = 'lsoa'
+
+    {% if 'NL' in var('countries') %}
+    union all by name
+
+    select * from {{ ref('stg_cbs_areas') }}
+    {% endif %}
 )
 
 select
