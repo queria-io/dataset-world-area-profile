@@ -1,0 +1,125 @@
+{
+  "name": "world_area_profile",
+  "title": {
+    "ja": "世界の地域カルテ",
+    "en": "World area profile"
+  },
+  "description": {
+    "ja": "日本の町丁目、米国の block group、イングランドとウェールズの LSOA について、人口・年齢・世帯・店舗・学校・最寄り駅までの距離を、同じ列と同じ数え方で並べたデータセットです。国をまたいで地域どうしを比べたり、似た地域を探したりするときに 1 つの表で引けます。\n\n出典：「国勢調査」（総務省統計局、令和2年）、U.S. Census Bureau「American Community Survey 5-Year Estimates, 2020–2024」「Cartographic Boundary Files, 2024」、Office for National Statistics の小地域の人口推計・Census 2021・境界、英国運輸省の NaPTAN（AllThePlaces 経由）、Overture Maps Foundation の Places（overturemaps.org）。Queria が加工したものです。米国国勢調査局や英国国家統計局が作成・承認したものではありません。Contains National Statistics data © Crown copyright and database right 2026. Contains OS data © Crown copyright and database right 2025. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "en": "A dataset that puts population, age, households, stores, schools and distance to the nearest station in the same columns, counted in the same way, for the towns (chome) of Japan, the block groups of the United States and the LSOAs of England and Wales. One table lets you compare areas across countries and find similar areas.\n\nSource: \"Population Census\" (Statistics Bureau of Japan, Ministry of Internal Affairs and Communications, 2020), U.S. Census Bureau \"American Community Survey 5-Year Estimates, 2020–2024\" and \"Cartographic Boundary Files, 2024\", Office for National Statistics small area population estimates, Census 2021 and boundaries, NaPTAN from the UK Department for Transport (through AllThePlaces), and Places from the Overture Maps Foundation (overturemaps.org). Processed by Queria. This dataset is not produced or endorsed by the U.S. Census Bureau or the Office for National Statistics. Contains National Statistics data © Crown copyright and database right 2026. Contains OS data © Crown copyright and database right 2025. Contains public sector information licensed under the Open Government Licence v3.0."
+  },
+  "topics": {
+    "ja": [
+      "地域",
+      "町丁目",
+      "小地域",
+      "米国",
+      "アメリカ",
+      "英国",
+      "イギリス",
+      "イングランド",
+      "ウェールズ",
+      "国際比較",
+      "人口",
+      "高齢化率",
+      "世帯",
+      "店舗",
+      "駅",
+      "United States",
+      "Japan",
+      "block group",
+      "England",
+      "Wales",
+      "LSOA"
+    ],
+    "en": [
+      "regions",
+      "neighborhoods",
+      "small areas",
+      "United States",
+      "United Kingdom",
+      "England",
+      "Wales",
+      "international comparison",
+      "population",
+      "aging rate",
+      "households",
+      "stores",
+      "stations",
+      "Japan",
+      "block group",
+      "LSOA"
+    ]
+  },
+  "language": "ja",
+  "spatial_coverage": [
+    "JP",
+    "US",
+    "GB"
+  ],
+  "licenses": [
+    "JP-GOV-STD-2.0",
+    {
+      "id": "us-public-domain",
+      "title": "U.S. Public Domain",
+      "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2024/TGRSHP2024_TechDoc.pdf",
+      "commercial_use": true,
+      "share_alike": false,
+      "attribution_required": false
+    },
+    "OGL-UK-3.0",
+    "CDLA-Permissive-2.0",
+    "Apache-2.0",
+    "CC0-1.0"
+  ],
+  "sources": [
+    {
+      "id": "gis",
+      "title": "国勢調査 小地域集計・町丁・字等別境界データ（総務省統計局）",
+      "url": "https://www.e-stat.go.jp/gis"
+    },
+    {
+      "id": "acs",
+      "title": "U.S. Census Bureau: American Community Survey 5-Year Estimates, 2020-2024",
+      "url": "https://www.census.gov/programs-surveys/acs/data/summary-file.html"
+    },
+    {
+      "id": "boundaries",
+      "title": "U.S. Census Bureau: Cartographic Boundary Files, 2024",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html"
+    },
+    {
+      "id": "ons-population",
+      "title": "Office for National Statistics: Lower layer Super Output Area population estimates",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/populationandmigration/populationestimates/datasets/lowersuperoutputareamidyearpopulationestimates"
+    },
+    {
+      "id": "ons-census",
+      "title": "Office for National Statistics: Census 2021, TS017 Household size",
+      "url": "https://www.nomisweb.co.uk/datasets/c2021ts017"
+    },
+    {
+      "id": "ons-boundaries",
+      "title": "Office for National Statistics: Open Geography Portal",
+      "url": "https://geoportal.statistics.gov.uk/"
+    },
+    {
+      "id": "naptan",
+      "title": "Department for Transport: National Public Transport Access Nodes (NaPTAN)",
+      "url": "https://beta-naptan.dft.gov.uk/"
+    },
+    {
+      "id": "places",
+      "title": "Overture Maps Foundation: Places",
+      "url": "https://docs.overturemaps.org/guides/places/"
+    }
+  ],
+  "update_frequency": "monthly",
+  "$schema": "https://fdl.queria.io/schemas/dataset/v1.json",
+  "fdl:id": "01a2b510-c56a-72d8-a59a-680126155dde",
+  "repository": "https://github.com/queria-io/dataset-world-area-profile",
+  "fdl:dbt": {
+    "manifest": "target/manifest.json",
+    "sql": true
+  }
+}
