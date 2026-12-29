@@ -1,4 +1,5 @@
-$schema: https://tabledoc.queria.io/schemas/table/v1.json
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: profile.small_area_features
 title:
   ja: 日本・米国・英国の小さな地域の指標のベクトル
   en: Indicator vectors for small areas of Japan, the United States and the United Kingdom
