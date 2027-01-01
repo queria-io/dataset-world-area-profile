@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "git": true,
+  "https": [],
+  "upstreams": [
+    "queria/alltheplaces",
+    "queria/area_profile",
+    "queria/e_stat",
+    "queria/ons",
+    "queria/overturemaps",
+    "queria/us_census"
+  ]
+}
