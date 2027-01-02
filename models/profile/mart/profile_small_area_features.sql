@@ -1,5 +1,5 @@
 {# 地域ごとの、似た地域を探すための指標のベクトル。1 行が地域 1 つ。
-   profile.indicators_by_small_area から作る 10 個の指標を ln(1 + x) にし、対象の全地域（すべての国をまとめたもの）の
+   profile.indicators_by_small_area から作る 10 個の指標を ln(1 + x) にし、基準の地域（オランダ以外の国をまとめたもの）の
    平均を 0、標準偏差を 1 にそろえて並べる。国ごとにそろえると、違う国の同じ値が違う数になるので分けない。
    対象は、人口が 50 人以上で、世帯数・面積・年齢別の人口がある地域。
    医療の施設は入れない。Overture に載る割合が国によって大きく違い、施設の多さの差と区別できない #}
@@ -58,4 +58,35 @@ select
         {% endfor %}
     ]::float[] as features
 from logged
+{% if 'NL' in var('countries') %}
+where country_code != 'NL'
+
+union all
+
+{# 既存の地域と同じ尺度にする。75歳以上は比較対象外。
+   4番目はベクトルの長さをそろえるための固定座標で、検索時には双方から除く。 #}
+select
+    country_code,
+    area_code,
+    [
+        {% for feature in features -%}
+        {% if feature == 'aged_75_over_share' -%}
+        0.0,
+        {% else -%}
+        ({{ feature }} - mean_{{ feature }}) / sd_{{ feature }}{{ "," if not loop.last }}
+        {% endif -%}
+        {% endfor %}
+    ]::float[] as features
+from logged
+cross join (
+    select
+        {% for feature in features if feature != 'aged_75_over_share' -%}
+        avg({{ feature }}) as mean_{{ feature }},
+        stddev_pop({{ feature }}) as sd_{{ feature }}{{ "," if not loop.last }}
+        {% endfor %}
+    from logged
+    where country_code != 'NL'
+) as baseline
+where country_code = 'NL'
+{% endif %}
 order by country_code, area_code
