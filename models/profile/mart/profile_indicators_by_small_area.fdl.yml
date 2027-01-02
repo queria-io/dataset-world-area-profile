@@ -27,7 +27,6 @@ columns:
       ja: ISO 3166-1 alpha-2。JP・US・GB。GB はイングランドとウェールズだけ
       en: ISO 3166-1 alpha-2, one of JP, US and GB. GB covers only England and Wales
     entity: country
-    dimension: categorical
   - name: area_code
     title: { ja: 地域コード, en: Area code }
     description:
